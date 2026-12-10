@@ -30,7 +30,7 @@ jobs:
         run: ls -la build/libs
 
       - name: Upload mod JAR
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v4
         with:
           name: firewand
           path: |
