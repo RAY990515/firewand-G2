@@ -26,9 +26,14 @@ jobs:
       - name: Build
         run: gradle build --stacktrace
 
+      - name: List built files
+        run: ls -la build/libs
+
       - name: Upload mod JAR
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: firewand
-          path: build/libs/firewand-1.1.0.jar
+          path: |
+            build/libs/*.jar
+            !build/libs/*-sources.jar
           if-no-files-found: error
